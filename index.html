@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pemupukan Dana Tapera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-building-columns"></i></div>
+      <div class="brand-text">
+        <span class="brand-title">TAPERA</span>
+        <span class="brand-sub">Dana Pemupukan</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#dashboard" class="nav-item active" data-section="dashboard" data-tip="Ringkasan utama">
+        <i class="fa-solid fa-grid-2"></i><span>Dashboard</span>
+      </a>
+      <a href="#pengelolaan-dana" class="nav-item" data-section="pengelolaan-dana">
+        <i class="fa-solid fa-vault"></i><span>Pengelolaan Dana</span>
+      </a>
+      <a href="#investasi" class="nav-item" data-section="investasi">
+        <i class="fa-solid fa-chart-line"></i><span>Investasi</span>
+      </a>
+      <a href="#simulasi" class="nav-item" data-section="simulasi">
+        <i class="fa-solid fa-calculator"></i><span>Simulasi</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">RA</div>
+      <div class="user-info">
+        <span class="user-name">Rangga A.</span>
+        <span class="user-role">Fund Analyst</span>
+      </div>
+      <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="topbar" id="dashboard" data-nav-section="dashboard">
+      <div class="topbar-left">
+        <h1>Dashboard Pemupukan Dana Tapera</h1>
+        <p>Kelola dana, optimalkan investasi, wujudkan rumah pertama untuk semua.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="live-status">
+          <span class="pulse-dot"></span>
+          <span>Data Pasar Live &mdash; Terhubung ke Yahoo Finance</span>
+        </div>
+        <div class="datetime" id="datetime">--</div>
+        <button class="icon-btn" id="notificationBtn" aria-label="Notifikasi">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="icon-btn" id="profileBtn" aria-label="Profil">
+          <i class="fa-solid fa-circle-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon teal"><i class="fa-solid fa-sack-dollar"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Total Dana Tapera</span>
+          <label class="kpi-value kpi-input-wrap" aria-label="Total Dana Tapera dalam Rp Triliun">
+            <span>Rp</span>
+            <input type="number" id="totalDanaInput" value="143.82" min="0" step="0.01">
+            <span>T</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon gold"><i class="fa-solid fa-box-archive"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Dana Tidak Tersalurkan</span>
+          <span class="kpi-value" id="kpiDanaTidakTersalurkan">Rp 91,68 T</span>
+          <div class="kpi-meta">
+            <span class="kpi-change neutral"><i class="fa-solid fa-minus"></i> <span id="kpiDanaTidakTersalurkanPct">63,8%</span></span>
+            <span class="kpi-sub">dari total dana</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fa-solid fa-house-circle-check"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Dana Tersalurkan</span>
+          <span class="kpi-value" id="kpiDanaSiap">Rp 52,14 T</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fa-solid fa-users"></i></div>
+        <div class="kpi-body">
+          <span class="kpi-label">Peserta Aktif</span>
+          <label class="kpi-value kpi-input-wrap participants-input-wrap" aria-label="Peserta Aktif dalam juta">
+            <input type="number" id="pesertaAktifInput" value="8.74" min="0" step="0.01">
+            <span>Juta</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULASI INVESTASI SAHAM -->
+    <section class="section-block" id="investasi" data-nav-section="investasi">
+      <div class="card stock-sim-card">
+        <div class="card-header">
+          <div>
+            <h2>Simulasi Investasi Saham</h2>
+            <span class="card-sub">Pilih saham (data Yahoo Finance) untuk meninjau Revenue, Profit, Cost &amp; simulasikan investasi</span>
+          </div>
+          <span class="source-note inline"><i class="fa-solid fa-circle-info"></i> Sumber: Yahoo Finance</span>
+        </div>
+
+        <div class="stock-sim-layout">
+
+          <!-- Stock picker + fundamentals -->
+          <div class="stock-panel">
+            <label class="stock-select-label">Pilih Saham
+              <select id="stockPicker" class="stock-select"></select>
+            </label>
+
+            <div class="stock-quote" id="stockQuote">
+              <div class="stock-quote-main">
+                <span class="stock-price" id="stockPrice">&ndash;</span>
+                <span class="stock-change" id="stockChange">&ndash;</span>
+              </div>
+              <span class="stock-meta" id="stockMeta">&ndash;</span>
+            </div>
+
+            <div class="fund-grid">
+              <div class="fund-item">
+                <span class="fund-label"><i class="fa-solid fa-coins"></i> Revenue</span>
+                <span class="fund-value" id="fundRevenue">&ndash;</span>
+                <span class="fund-sub" id="fundRevenueGrowth">&ndash;</span>
+              </div>
+              <div class="fund-item">
+                <span class="fund-label"><i class="fa-solid fa-receipt"></i> Cost</span>
+                <span class="fund-value" id="fundCost">&ndash;</span>
+                <span class="fund-sub" id="fundCostRatio">&ndash;</span>
+              </div>
+              <div class="fund-item">
+                <span class="fund-label"><i class="fa-solid fa-sack-dollar"></i> Profit</span>
+                <span class="fund-value" id="fundProfit">&ndash;</span>
+                <span class="fund-sub" id="fundMargin">&ndash;</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap small"><canvas id="stockFundChart"></canvas></div>
+          </div>
+
+          <!-- Investment simulation -->
+          <div class="stock-invest-panel">
+            <h3>Simulasi Dana Investasi</h3>
+            <div class="sim-inputs">
+              <label>Jumlah Investasi
+                <input type="number" id="stockInvest_amount" value="500" step="10">
+              </label>
+              <label>Horizon Investasi (Tahun)
+                <input type="number" id="stockInvest_horizon" value="3" step="1">
+              </label>
+              <label>Estimasi Pertumbuhan Profit (%/tahun)
+                <input type="number" id="stockInvest_growth" value="8" step="0.5">
+              </label>
+              <label>Toleransi Risiko
+                <select id="stockInvest_risk">
+                  <option value="0.7">Konservatif</option>
+                  <option value="1" selected>Moderat</option>
+                  <option value="1.3">Agresif</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn-run" id="runStockSim"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+
+            <div class="sim-output" id="stockSim_output">
+              <div class="sim-output-grid">
+                <div><span class="out-label">Proyeksi Nilai Investasi</span><span class="out-value" id="stockSim_value">&ndash;</span></div>
+                <div><span class="out-label">Estimasi Profit Investor</span><span class="out-value" id="stockSim_profit">&ndash;</span></div>
+                <div><span class="out-label">ROI Proyeksi</span><span class="out-value" id="stockSim_roi">&ndash;</span></div>
+              </div>
+              <div class="sim-chart-wrap"><canvas id="stockSimChart"></canvas></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET PANEL -->
+    <section class="section-block" id="pengelolaan-dana" data-nav-section="pengelolaan-dana">
+      <div class="card market-card">
+        <div class="card-header">
+          <div>
+            <h2>Data Pasar Live</h2>
+            <span class="card-sub">Indikator makro &amp; instrumen acuan</span>
+          </div>
+          <i class="fa-solid fa-arrows-rotate refresh-icon" id="refreshMarket"></i>
+        </div>
+        <div class="market-list" id="marketList"><!-- injected by JS --></div>
+        <span class="source-note"><i class="fa-solid fa-circle-info"></i> Sumber: Yahoo Finance &mdash; update setiap 1 menit</span>
+      </div>
+    </section>
+
+    <!-- BANK KUSTODIAN -->
+    <section class="section-block feature-section" id="bank-kustodian" data-nav-section="bank-kustodian">
+      <div class="section-title">
+        <h2>Bank Kustodian</h2>
+        <span class="card-sub">Monitoring aset titipan, SLA settlement, dan status koneksi kustodian</span>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-header">
+          <div>
+            <h2>Daftar Kustodian</h2>
+            <span class="card-sub">Rekonsiliasi terakhir: 26 Juni 2026, 15.00 WIB</span>
+          </div>
+          <button class="link-btn" id="custodianSyncBtn"><i class="fa-solid fa-rotate"></i> Sinkronkan</button>
+        </div>
+        <div class="data-table">
+          <div class="table-row table-head">
+            <span>Bank</span><span>Aset Titipan</span><span>SLA</span><span>Status</span>
+          </div>
+          <div class="table-row">
+            <span>Bank Mandiri Custody</span><span>Rp 54,12 T</span><span>99,8%</span><span class="badge-soft ok">Online</span>
+          </div>
+          <div class="table-row">
+            <span>BRI Custodian</span><span>Rp 41,07 T</span><span>99,5%</span><span class="badge-soft ok">Online</span>
+          </div>
+          <div class="table-row">
+            <span>BNI Custody</span><span>Rp 28,36 T</span><span>98,9%</span><span class="badge-soft warn">Review</span>
+          </div>
+          <div class="table-row">
+            <span>BCA Custody</span><span>Rp 20,27 T</span><span>99,6%</span><span class="badge-soft ok">Online</span>
+          </div>
+        </div>
+        <span class="action-status" id="custodianSyncStatus">Data siap disinkronkan.</span>
+      </div>
+    </section>
+
+    <!-- SIMULATION SECTION -->
+    <section class="section-block" id="simulasi" data-nav-section="simulasi">
+      <div class="section-title">
+        <h2>Simulasi Pemupukan Dana</h2>
+        <span class="card-sub">Proyeksikan dampak kebijakan terhadap dana, investasi, dan likuiditas</span>
+      </div>
+
+      <div class="sim-grid">
+
+        <!-- A. Pertumbuhan Dana -->
+        <div class="card sim-card">
+          <div class="sim-head">
+            <div class="sim-icon teal"><i class="fa-solid fa-chart-area"></i></div>
+            <div>
+              <h3>Simulasi Pertumbuhan Dana</h3>
+              <p>Proyeksi akumulasi dana peserta berdasarkan simpanan dan pertumbuhan kepesertaan.</p>
+            </div>
+          </div>
+          <div class="sim-inputs">
+            <label>Jumlah Peserta Aktif (juta)
+              <input type="number" id="simA_peserta" value="8.74" step="0.01">
+            </label>
+            <label>Simpanan Bulanan (Rp ribu)
+              <input type="number" id="simA_simpanan" value="150" step="1">
+            </label>
+            <label>Pertumbuhan Peserta (%/tahun)
+              <input type="number" id="simA_growth" value="3.5" step="0.1">
+            </label>
+            <label>Imbal Hasil Investasi (%/tahun)
+              <input type="number" id="simA_yield" value="5.72" step="0.01">
+            </label>
+          </div>
+          <button class="btn-run" data-target="A"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+          <div class="sim-output" id="simA_output">
+            <div class="sim-output-grid">
+              <div><span class="out-label">Total Dana Tapera</span><span class="out-value" id="simA_total">&ndash;</span></div>
+              <div><span class="out-label">Imbal Hasil Investasi</span><span class="out-value" id="simA_yield_out">&ndash;</span></div>
+              <div><span class="out-label">Dana Tersalurkan</span><span class="out-value" id="simA_siap">&ndash;</span></div>
+            </div>
+            <div class="sim-chart-wrap"><canvas id="simA_chart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- B. Target Penyaluran Rumah -->
+        <div class="card sim-card">
+          <div class="sim-head">
+            <div class="sim-icon blue"><i class="fa-solid fa-house-chimney-window"></i></div>
+            <div>
+              <h3>Simulasi Target Penyaluran Rumah</h3>
+              <p>Estimasi jumlah rumah yang dapat dibiayai melalui program FLPP.</p>
+            </div>
+          </div>
+          <div class="sim-inputs">
+            <label>Dana Tersedia (Rp T)
+              <input type="number" id="simB_dana" value="52.14" step="0.01">
+            </label>
+            <label>Target Penyaluran FLPP (Rp T)
+              <input type="number" id="simB_target" value="40" step="0.1">
+            </label>
+            <label>Harga Rumah Rata-rata (Rp juta)
+              <input type="number" id="simB_harga" value="170" step="1">
+            </label>
+            <label>Plafon Pembiayaan (%)
+              <input type="number" id="simB_plafon" value="90" step="1">
+            </label>
+          </div>
+          <button class="btn-run" data-target="B"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+          <div class="sim-output" id="simB_output">
+            <div class="sim-output-grid">
+              <div><span class="out-label">Rumah Dapat Dibiayai</span><span class="out-value" id="simB_unit">&ndash;</span></div>
+              <div><span class="out-label">Dana Cadangan</span><span class="out-value" id="simB_cadangan">&ndash;</span></div>
+              <div><span class="out-label">Kebutuhan Investasi Tambahan</span><span class="out-value" id="simB_tambahan">&ndash;</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Perubahan Suku Bunga -->
+        <div class="card sim-card">
+          <div class="sim-head">
+            <div class="sim-icon gold"><i class="fa-solid fa-scale-unbalanced"></i></div>
+            <div>
+              <h3>Simulasi Perubahan Suku Bunga</h3>
+              <p>Dampak perubahan BI Rate terhadap return, likuiditas, dan target pembiayaan.</p>
+            </div>
+          </div>
+          <div class="sim-inputs">
+            <label>Perubahan BI Rate (%, +/-)
+              <input type="number" id="simC_birate" value="0.25" step="0.05">
+            </label>
+            <label>Komposisi Deposito (%)
+              <input type="number" id="simC_deposito" value="35.2" step="0.1">
+            </label>
+            <label>Komposisi SBN (%)
+              <input type="number" id="simC_sbn" value="30.1" step="0.1">
+            </label>
+            <label>Komposisi Sukuk (%)
+              <input type="number" id="simC_sukuk" value="20.3" step="0.1">
+            </label>
+          </div>
+          <button class="btn-run" data-target="C"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+          <div class="sim-output" id="simC_output">
+            <div class="sim-output-grid">
+              <div><span class="out-label">Dampak Return Investasi</span><span class="out-value" id="simC_return">&ndash;</span></div>
+              <div><span class="out-label">Dampak Likuiditas</span><span class="out-value" id="simC_likuiditas">&ndash;</span></div>
+              <div><span class="out-label">Dampak Target Pembiayaan</span><span class="out-value" id="simC_target">&ndash;</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Risiko Investasi -->
+        <div class="card sim-card">
+          <div class="sim-head">
+            <div class="sim-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+              <h3>Simulasi Risiko Investasi</h3>
+              <p>Stress test terhadap krisis pasar, default obligasi, dan penurunan NAB.</p>
+            </div>
+          </div>
+          <div class="sim-inputs">
+            <label>Skenario Krisis Pasar (%)
+              <input type="number" id="simD_krisis" value="10" step="1">
+            </label>
+            <label>Tingkat Default Obligasi (%)
+              <input type="number" id="simD_default" value="2" step="0.1">
+            </label>
+            <label>Penurunan NAB (%)
+              <input type="number" id="simD_nab" value="5" step="0.5">
+            </label>
+          </div>
+          <button class="btn-run" data-target="D"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+          <div class="sim-output" id="simD_output">
+            <div class="sim-output-grid">
+              <div><span class="out-label">Potensi Kerugian</span><span class="out-value" id="simD_loss">&ndash;</span></div>
+              <div><span class="out-label">Nilai Risiko (VaR)</span><span class="out-value" id="simD_var">&ndash;</span></div>
+              <div><span class="out-label">Strategi Mitigasi</span><span class="out-value small" id="simD_mitigasi">&ndash;</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO + PERFORMANCE -->
+    <section class="grid-2col">
+      <div class="card portfolio-card">
+        <div class="card-header">
+          <div>
+            <h2>Portofolio Investasi</h2>
+            <span class="card-sub" id="portfolioTotalSub">Total Rp 143,82 T</span>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="portfolioDonut"></canvas>
+          <div class="donut-center">
+            <span class="donut-total" id="portfolioTotal">Rp 143,82 T</span>
+            <span class="donut-label">Total AUM</span>
+          </div>
+        </div>
+        <div class="portfolio-legend">
+          <div class="legend-row"><i class="dot teal"></i><span>Deposito</span><b>35,2%</b></div>
+          <div class="legend-row"><i class="dot blue"></i><span>SBN</span><b>30,1%</b></div>
+          <div class="legend-row"><i class="dot green"></i><span>Sukuk</span><b>20,3%</b></div>
+          <div class="legend-row"><i class="dot gold"></i><span>Instrumen Lainnya</span><b>14,4%</b></div>
+        </div>
+        <div class="status-pill ok"><i class="fa-solid fa-circle-check"></i> Diversifikasi baik &mdash; sesuai regulasi dan profil risiko</div>
+      </div>
+
+      <div class="card performance-card">
+        <div class="card-header">
+          <div>
+            <h2>Performa Portofolio</h2>
+            <span class="card-sub">Metrik kinerja investasi terkini</span>
+          </div>
+        </div>
+        <div class="perf-grid">
+          <div class="perf-item"><span class="perf-label">Return Harian</span><span class="perf-value up">0,08%</span></div>
+          <div class="perf-item"><span class="perf-label">Return Bulanan</span><span class="perf-value up">0,95%</span></div>
+          <div class="perf-item"><span class="perf-label">Return YTD</span><span class="perf-value up">5,72%</span></div>
+          <div class="perf-item"><span class="perf-label">Volatilitas 1Y</span><span class="perf-value neutral">2,14%</span></div>
+          <div class="perf-item"><span class="perf-label">Sharpe Ratio 1Y</span><span class="perf-value up">1,24</span></div>
+        </div>
+        <div class="chart-wrap small"><canvas id="perfChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="card quick-actions" id="laporan" data-nav-section="laporan">
+      <div class="card-header">
+        <div>
+          <h2>Laporan</h2>
+          <span class="card-sub">Akses cepat ke laporan portofolio, kinerja, dan ekspor data</span>
+        </div>
+      </div>
+      <div class="actions-grid">
+        <button class="action-btn" data-report-action="portfolio"><i class="fa-solid fa-file-invoice-dollar"></i> Laporan Portofolio</button>
+        <button class="action-btn" data-report-action="performance"><i class="fa-solid fa-chart-pie"></i> Laporan Kinerja</button>
+        <button class="action-btn" data-report-action="export"><i class="fa-solid fa-file-export"></i> Ekspor Data</button>
+        <button class="action-btn" data-report-action="notification"><i class="fa-solid fa-bell-concierge"></i> Pengaturan Notifikasi</button>
+      </div>
+      <div class="report-output" id="reportOutput">
+        <span class="report-status">Pilih jenis laporan untuk membuat ringkasan.</span>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="section-block feature-section" id="pengaturan" data-nav-section="pengaturan">
+      <div class="section-title">
+        <h2>Pengaturan</h2>
+        <span class="card-sub">Preferensi target dana, ambang risiko, dan notifikasi dashboard</span>
+      </div>
+
+      <div class="card settings-card">
+        <form class="settings-form" id="settingsForm">
+          <label>Target Imbal Hasil Tahunan (%)
+            <input type="number" id="settingYield" value="6.2" step="0.1">
+          </label>
+          <label>Ambang VaR Maksimum (%)
+            <input type="number" id="settingVar" value="4.5" step="0.1">
+          </label>
+          <label>Frekuensi Ringkasan
+            <select id="settingFrequency">
+              <option value="harian">Harian</option>
+              <option value="mingguan" selected>Mingguan</option>
+              <option value="bulanan">Bulanan</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="settingAlerts" checked>
+            <span>Aktifkan notifikasi risiko</span>
+          </label>
+          <button class="btn-run settings-save" type="submit"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button>
+        </form>
+        <div class="settings-summary">
+          <span class="out-label">Status Pengaturan</span>
+          <span class="out-value" id="settingsStatus">Preferensi default aktif.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>&copy; 2026 BP Tapera &mdash; Sistem Pemupukan Dana. Seluruh data bersifat ilustratif untuk keperluan demonstrasi.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
